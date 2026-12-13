@@ -1,0 +1,7 @@
+{
+  "name": "cra-readiness-site",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test test/questions.test.js" }
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EU Cyber Resilience Act readiness check: free gap check for software vendors</title>
+<meta name="description" content="Free 20-question EU Cyber Resilience Act (CRA) gap check and a free GitHub Action that scans your repo for SBOM, vulnerability policy and update signals. Not legal advice.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>EU Cyber Resilience Act readiness check</h1>
+  <p>A free gap check and GitHub Action for small software vendors and open-source maintainers. Runs entirely in your browser.</p>
+  <p class="disclaimer"><strong>Not legal advice.</strong> Indicative self-assessment based on public summaries of Regulation (EU) 2024/2847. Verify with the official text and qualified counsel.</p>
+</header>
+<main>
+<section>
+  <h2>Key dates</h2>
+  <ul>
+    <li><strong>10 Dec 2024</strong>: CRA entered into force.</li>
+    <li><strong>11 Sep 2026</strong>: reporting obligations (actively exploited vulnerabilities, severe incidents) apply.</li>
+    <li><strong>11 Dec 2027</strong>: main obligations apply.</li>
+  </ul>
+  <p>Source: <a href="https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act">European Commission CRA page</a>. Check it for updates; guidance is still evolving.</p>
+</section>
+
+<section>
+  <h2>1. Scan your repo (free GitHub Action)</h2>
+  <pre><code>- uses: actions/checkout@v4
+- uses: GerardD95/cra-readiness-action@v1</code></pre>
+  <p>Checks SECURITY.md, SBOM, Dependabot/Renovate, security scanning, support period and more. <a href="https://github.com/GerardD95/cra-readiness-action">Source and docs</a>.</p>
+</section>
+
+<section>
+  <h2>2. Answer the questionnaire</h2>
+  <p>Covers what a repo scan cannot see: risk assessment, incident reporting, technical file, conformity route.</p>
+  <form id="form"></form>
+  <button id="go" type="button">Show my gaps</button>
+  <div id="result" hidden></div>
+</section>
+
+<section>
+  <h2>Technical-file &amp; policy pack (in design)</h2>
+  <p>Editable templates for the technical file, vulnerability handling policy and incident-reporting runbook are being designed. Not for sale yet. Want it? <a href="https://github.com/GerardD95/cra-readiness-site/discussions">Tell us what you need</a> or <a href="https://github.com/GerardD95/cra-readiness-site/issues/new?title=Pack%20interest">open an issue</a>.</p>
+</section>
+</main>
+<footer>
+  <p>No cookies, no tracking of your answers. Aggregate page views may be counted with privacy-friendly analytics. <a href="https://github.com/GerardD95/cra-readiness-site">Source</a>.</p>
+</footer>
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

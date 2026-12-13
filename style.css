@@ -1,0 +1,10 @@
+body{font:16px/1.55 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1rem;color:#1a1a1a}
+header,section{margin-bottom:2rem}
+fieldset{border:1px solid #ddd;border-radius:6px;margin:.6rem 0;padding:.6rem}
+legend{font-weight:600;padding:0 .3rem}
+label{margin-right:1rem}
+button{background:#0b5fff;color:#fff;border:0;border-radius:6px;padding:.7rem 1.2rem;font-size:1rem;cursor:pointer}
+pre{background:#f4f4f4;padding:.8rem;overflow:auto;border-radius:6px}
+.disclaimer{background:#fff8e1;border-left:4px solid #f5a623;padding:.5rem .8rem;font-size:.9rem}
+#result{background:#f0f6ff;padding:1rem;border-radius:6px;margin-top:1rem;overflow-wrap:anywhere}
+footer{font-size:.85rem;color:#555}
