@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gerardd95.github.io/cra-readiness-site/sitemap.xml

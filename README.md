@@ -11,7 +11,7 @@ Live (GitHub Pages): https://gerardd95.github.io/cra-readiness-site/
 
 ## Deploy
 - **GitHub Pages** (already wired): `.github/workflows/pages.yml` tests and deploys on push to `main`.
-- **Cloudflare Pages** (optional, needs a free Cloudflare login): dashboard > Workers & Pages > Create > Pages > Connect to Git > select this repo; build command `mkdir _site && cp index.html app.js questions.js style.css _headers _site/`, output dir `_site`. Then optionally enable free Web Analytics (see METRICS.md) and add the beacon script tag to `index.html`.
+- **Cloudflare Pages** (optional, needs a free Cloudflare login): dashboard > Workers & Pages > Create > Pages > Connect to Git > select this repo; build command `mkdir _site && cp index.html app.js questions.js style.css robots.txt sitemap.xml _headers _site/`, output dir `_site`. Then optionally enable free Web Analytics (see METRICS.md) and add the beacon script tag to `index.html`.
 
 ## Docs
 - [LAUNCH.md](LAUNCH.md) distribution plan

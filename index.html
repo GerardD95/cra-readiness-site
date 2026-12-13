@@ -3,51 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EU Cyber Resilience Act readiness check: free gap check for software vendors</title>
-<meta name="description" content="Free 20-question EU Cyber Resilience Act (CRA) gap check and a free GitHub Action that scans your repo for SBOM, vulnerability policy and update signals. Not legal advice.">
+<title>Cyber Resilience Act checklist for software vendors: free repo scan and gap check</title>
+<meta name="description" content="Know where you stand on the EU Cyber Resilience Act in 10 minutes. Free GitHub Action plus a 22-question gap check with a prioritized fix list. Runs in your browser. Not legal advice.">
+<link rel="canonical" href="https://gerardd95.github.io/cra-readiness-site/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EU Cyber Resilience Act readiness: free repo scan and gap check">
+<meta property="og:description" content="Free GitHub Action plus a 22-question gap check with a prioritized fix list. Nothing leaves your browser.">
+<meta property="og:url" content="https://gerardd95.github.io/cra-readiness-site/">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"CRA readiness check","url":"https://gerardd95.github.io/cra-readiness-site/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"GerardD95","url":"https://github.com/GerardD95"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"When do the Cyber Resilience Act reporting obligations apply?","acceptedAnswer":{"@type":"Answer","text":"Since 11 September 2026: manufacturers must report actively exploited vulnerabilities and severe incidents (early warning within 24 hours, notification within 72 hours, final report later). Main obligations apply from 11 December 2027."}},
+{"@type":"Question","name":"Does the CRA apply to open-source projects?","acceptedAnswer":{"@type":"Answer","text":"Non-commercial open-source is generally out of scope. Commercial activity makes you a manufacturer; organisations that systematically support open-source for commercial use may be open-source stewards with lighter duties (Art. 24). This is not legal advice."}}
+]}]}
+</script>
 </head>
 <body>
 <header>
-  <h1>EU Cyber Resilience Act readiness check</h1>
-  <p>Free GitHub Action + 20-question gap check for small vendors and OSS maintainers. Client-side only, no signup.</p>
-  <p class="disclaimer"><strong>Not legal advice.</strong> Indicative self-assessment based on public summaries of Regulation (EU) 2024/2847. Verify with the official text and qualified counsel.</p>
+  <h1>Where do you stand on the EU Cyber Resilience Act?</h1>
+  <p>Know in 10 minutes. Scan your repo with a free GitHub Action, then answer 22 questions and get a prioritized gap list. Nothing leaves your browser.</p>
+  <p><a class="btn" href="#action">Add the Action</a> <a class="btn alt" href="#check">Start the check</a></p>
+  <p class="disclaimer"><strong>Not legal advice.</strong> Indicative self-assessment based on public summaries of <a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj">Regulation (EU) 2024/2847</a>. Verify with the official text and qualified counsel. Not affiliated with the EU or ENISA.</p>
 </header>
 <main>
-<section>
-  <h2>Key dates</h2>
-  <ul>
-    <li><strong>10 Dec 2024</strong>: CRA entered into force.</li>
-    <li><strong>11 Sep 2026</strong>: reporting obligations (actively exploited vulnerabilities, severe incidents) apply.</li>
-    <li><strong>11 Dec 2027</strong>: main obligations apply.</li>
+<section id="timeline">
+  <h2>Timeline</h2>
+  <ul class="tl">
+    <li data-date="2024-12-10"><strong>10 Dec 2024</strong>: CRA entered into force.</li>
+    <li data-date="2026-06-11"><strong>11 Jun 2026</strong>: provisions on notifying conformity assessment bodies apply.</li>
+    <li data-date="2026-09-11"><strong>11 Sep 2026</strong>: reporting obligations apply (Art. 14). Manufacturers must report actively exploited vulnerabilities and severe incidents.</li>
+    <li data-date="2027-12-11"><strong>11 Dec 2027</strong>: main obligations apply.</li>
   </ul>
-  <p>Dates last reviewed 2026-12-13. Source: <a href="https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act">European Commission CRA page</a>. Check it for updates; guidance is still evolving.</p>
+  <h3>Incident reporting: what to prepare</h3>
+  <ul>
+    <li><strong>24 h</strong>: early warning after becoming aware.</li>
+    <li><strong>72 h</strong>: notification with details (what, severity, mitigation).</li>
+    <li><strong>Final report</strong>: vulnerabilities, within 14 days after a fix or mitigation is available; severe incidents, within 1 month of the notification.</li>
+    <li>Filed via the ENISA single reporting platform to your coordinating CSIRT. See Art. 14; wording here is a summary, check the text.</li>
+  </ul>
+  <p>Dates last reviewed 2026-12-13. Source: <a href="https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act">European Commission CRA page</a>. Guidance is still evolving.</p>
 </section>
 
-<section>
+<section id="action">
   <h2>1. Scan your repo (free GitHub Action)</h2>
-  <pre><code>- uses: actions/checkout@v4
-- uses: GerardD95/cra-readiness-action@v1
-  with:
-    fail-under: 0</code></pre>
-  <p>12 checks: SECURITY.md + contact, SBOM, Dependabot/Renovate, scanning, support period, lockfile, LICENSE, CHANGELOG, threat model. No dependencies, no network calls. <a href="https://github.com/GerardD95/cra-readiness-action">Source</a>.</p>
+  <p>Scan, Answer, Fix. Checks 12 repo signals: SECURITY.md + contact, SBOM (software bill of materials), Dependabot/Renovate, security scanning, support period, lockfile, LICENSE, CHANGELOG, threat model.</p>
+  <pre id="snippet"><code>permissions:
+  contents: read
+steps:
+  - uses: actions/checkout@v4
+  - uses: GerardD95/cra-readiness-action@v1
+    with:
+      fail-under: 0   # 0 = report only. Raise to fail CI below that score</code></pre>
+  <p><button type="button" data-copy="snippet">Copy</button></p>
+  <p>Supply-chain-sensitive? Pin by commit SHA instead of the tag:</p>
+  <pre><code>- uses: GerardD95/cra-readiness-action@a5de94588300a184ae4ff1c346bb91f8d1942e5b # v1</code></pre>
+  <p>Sample job summary:</p>
+  <pre><code>## EU CRA readiness check: 42/100
+| | Signal                         | CRA theme            |
+| ✅ | License file                   | Art. 13              |
+| ❌ | SBOM committed or in CI        | Annex I Part II (1)  |
+| ❌ | SECURITY.md                    | Annex I Part II (5)  |</code></pre>
+  <ul>
+    <li>No dependencies, no network calls, no data leaves the runner.</li>
+    <li>MIT licensed, <a href="https://github.com/GerardD95/cra-readiness-action">source on GitHub</a>.</li>
+  </ul>
+</section>
+
+<section id="check">
+  <h2>2. Does the CRA apply to you?</h2>
+  <div id="triage"></div>
+  <p id="triage-out" class="disclaimer" hidden></p>
+
+  <h2>3. The questionnaire</h2>
+  <p>Covers what a repo scan cannot see: risk assessment, incident reporting, technical file, conformity route. Terms: "product with digital elements" = software or hardware with a data connection; "technical file" = the documentation you keep to prove conformity (Annex VII).</p>
+  <div class="sticky noprint">
+    <progress id="prog" value="0" max="22"></progress>
+    <span id="prog-text">0/22 answered</span>
+    <button id="go" type="button">Show my gaps</button>
+  </div>
+  <div id="form"></div>
+  <p><button id="go2" type="button">Show my gaps</button></p>
+  <div id="result" hidden aria-live="polite"></div>
+</section>
+
+<section id="scoring">
+  <details>
+    <summary>How scoring works</summary>
+    <p>Each question has a weight (1-3). Yes = full weight, Partly = half, No and Not sure = 0 ("Not sure" is also listed as needing investigation). Score = earned weight / total weight. Bands: below 35 Early stage, 35-69 Getting there, 70+ Well prepared. Weights are my judgement of how central the item is to the Regulation, not an official scale.</p>
+    <table><thead><tr><th>Area</th><th>Question</th><th>Weight</th></tr></thead><tbody id="weights"></tbody></table>
+    <p>Questionnaire changelog: 2026-12-13 added reporting questions (24 h / 72 h / final), triage, references.</p>
+  </details>
 </section>
 
 <section>
-  <h2>2. Answer the questionnaire</h2>
-  <p>Covers what a repo scan cannot see: risk assessment, incident reporting, technical file, conformity route.</p>
-  <form id="form"></form>
-  <button id="go" type="button">Show my gaps</button>
-  <div id="result" hidden></div>
-</section>
-
-<section>
-  <h2>Technical-file &amp; policy pack (in design)</h2>
-  <p>Editable templates for the technical file, vulnerability handling policy and incident-reporting runbook are being designed. Not for sale yet. Want it? <a href="https://github.com/GerardD95/cra-readiness-site/discussions">Tell us what you need</a> or <a href="https://github.com/GerardD95/cra-readiness-site/issues/new?title=Pack%20interest">open an issue</a>.</p>
+  <h2>Technical-file &amp; policy templates (in the works)</h2>
+  <p>Not for sale yet. Tell us which one you need first (vulnerability policy, incident runbook, technical file) via <a href="https://github.com/GerardD95/cra-readiness-site/issues/new?title=Pack%20interest">a GitHub issue</a> or <a href="https://github.com/GerardD95/cra-readiness-site/discussions">Discussions</a>.</p>
 </section>
 </main>
 <footer>
-  <p>No cookies, no tracking of your answers. Aggregate page views may be counted with privacy-friendly analytics. <a href="https://github.com/GerardD95/cra-readiness-site">Source</a>.</p>
+  <p>Maintained by <a href="https://github.com/GerardD95">GerardD95</a>. MIT, <a href="https://github.com/GerardD95/cra-readiness-site">source</a>. No cookies, answers are never sent anywhere. Aggregate page views may be counted with privacy-friendly analytics.</p>
 </footer>
 <script src="questions.js"></script>
 <script src="app.js"></script>
