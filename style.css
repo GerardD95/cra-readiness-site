@@ -188,3 +188,5 @@ footer{font-size:.82rem;color:var(--mut);border-top:1px solid var(--line);paddin
 .prose{max-width:46rem;padding-top:2.5rem}
 .prose li{margin:.3rem 0}
 .prose h2{margin-top:2rem}
+.fnav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-family:var(--mono)}
+.clock li{display:flex;flex-direction:column}.clock span{min-height:4.2em}.clock em{margin-top:auto}
