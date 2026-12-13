@@ -30,10 +30,12 @@ jobs:
       - name: Stage site
         run: |
           mkdir _site
-          cp -r index.html open-source-steward.html app.js questions.js theme.js style.css favicon.svg og.png robots.txt sitemap.xml _headers fonts _site/
+          cp -r index.html open-source-steward.html app.js questions.js theme.js count.js 6c1ac5ccbdaa8d1760e8110a9b03a1ee.txt style.css favicon.svg og.png robots.txt sitemap.xml _headers fonts _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Ping IndexNow (Bing, Yandex)
+        run: node scripts/indexnow.mjs _site
