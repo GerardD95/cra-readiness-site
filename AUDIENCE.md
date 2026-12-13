@@ -23,3 +23,13 @@ README-first docs, copy-paste YAML with pinned major tag, job-summary tables wit
 - Action: one copy-paste snippet, result in under a minute, concrete fix list per failed check.
 - Site: answer questions, get a prioritized gap list immediately, no signup.
 - Paid pack (later): ready-to-edit templates that save days of writing, visible sample, clear scope, refund. Demand is measured via "Pack interest" issues before anything is sold.
+
+## Design direction
+Researched reference points of this audience: GitHub Security tab, OpenSSF Scorecard, Socket/Snyk reports, Linear. They scan for evidence first: a score, a reference (Art./Annex), a severity, a fix. Eyes land on the headline, then on artifacts (sample report, timeline), not on prose.
+
+- **Identity:** security tooling, dark-first (light mode follows the OS). Near-black base, one restrained EU-blue accent for the regulatory frame, no gradients beyond a faint top glow. Deliberately different from the other products in this portfolio (paper/forms, dense diff tables, cockpit).
+- **Typography:** monospace for kickers, article refs, scores and severity labels; clean system sans for body. System stacks only, so the page makes no third-party requests (a privacy claim this audience checks).
+- **Colour:** blue / amber / vermilion scale, never red-green, and always paired with a glyph or label (✓ ◐ ✗ ?, ▲ High, ◆ Medium, ● Low) so colour is never the only signal. Text and UI contrast checked for AA in both schemes.
+- **Layout:** timeline is the hero artifact (what is already in force, what is next, days remaining). Left sticky section navigator with completion rings, single-column checklist density, sticky progress and "Show my gaps".
+- **Interaction:** keyboard answering (1-4, J/K), copyable Markdown checklist and README badge, print stylesheet. Designed empty, copy-failed and no-JS states.
+- **Tone:** security-report language ("gap", "severity", references), no marketing.

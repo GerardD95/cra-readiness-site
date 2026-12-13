@@ -48,6 +48,11 @@
     const s = Math.round((got / total) * 100);
     return { score: s, band: band(s), gaps, unknown, groups, top: gaps.concat(unknown).sort((x, y) => impact2(y) - impact2(x)).slice(0, 3) };
   }
+  function severity(w) { return w >= 3 ? 'High' : w === 2 ? 'Medium' : 'Low'; }
+  function badge(s) {
+    const c = s >= 70 ? 'blue' : s >= 35 ? 'orange' : 'red';
+    return `[![CRA readiness: ${s}/100](https://img.shields.io/badge/CRA%20readiness-${s}%2F100-${c})](https://gerardd95.github.io/cra-readiness-site/)`;
+  }
   function impact2(x) { return x.w * (1 - VAL[x.status]); }
 
   function band(s) {
@@ -89,10 +94,10 @@
     L.push('_Self-assessment, not legal advice or a conformity assessment. Regulation (EU) 2024/2847._');
     L.push('');
     L.push('## Top actions');
-    r.top.forEach((g) => L.push(`- [ ] **${g.group}** (${g.ref}): ${g.fix}`));
+    r.top.forEach((g) => L.push(`- [ ] **[${severity(g.w)}] ${g.group}** (${g.ref}): ${g.fix}`));
     L.push('');
     L.push('## All gaps');
-    r.gaps.forEach((g) => L.push(`- [ ] ${g.status === 'partial' ? '(partly) ' : ''}**${g.group}** (${g.ref}): ${g.fix}`));
+    r.gaps.forEach((g) => L.push(`- [ ] [${severity(g.w)}] ${g.status === 'partial' ? '(partly) ' : ''}**${g.group}** (${g.ref}): ${g.fix}`));
     if (r.unknown.length) {
       L.push('');
       L.push('## Needs investigation (answered "Not sure" or skipped)');
@@ -101,7 +106,7 @@
     return L.join('\n') + '\n';
   }
 
-  const api = { QUESTIONS, TRIAGE, triage, score, band, encode, decode, toMarkdown };
+  const api = { severity, badge, QUESTIONS, TRIAGE, triage, score, band, encode, decode, toMarkdown };
   if (typeof module !== 'undefined') module.exports = api;
   else root.CRA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

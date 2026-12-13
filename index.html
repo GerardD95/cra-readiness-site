@@ -22,28 +22,45 @@
 </script>
 </head>
 <body>
-<header>
-  <h1>Where do you stand on the EU Cyber Resilience Act?</h1>
-  <p>Know in 10 minutes. Scan your repo with a free GitHub Action, then answer 22 questions and get a prioritized gap list. Nothing leaves your browser.</p>
-  <p><a class="btn" href="#action">Add the Action</a> <a class="btn alt" href="#check">Start the check</a></p>
+<a class="skip" href="#check">Skip to the check</a>
+<nav class="top"><a class="brand" href="#top"><span class="mark" aria-hidden="true">§</span>cra-readiness</a>
+<span class="links"><a href="#timeline">Timeline</a><a href="#action">Action</a><a href="#check">Check</a><a href="https://github.com/GerardD95/cra-readiness-action">GitHub</a></span></nav>
+<header id="top" class="hero">
+  <div>
+    <p class="eyebrow">Regulation (EU) 2024/2847 &middot; reporting duties already apply</p>
+    <h1>Where do you stand on the Cyber Resilience Act?</h1>
+    <p class="lede">Scan your repo with a free GitHub Action, then answer 22 questions. You get a prioritized gap list in about ten minutes. Nothing leaves your browser.</p>
+    <p class="cta"><a class="btn" href="#action">Add the Action</a><a class="btn alt" href="#check">Start the check</a></p>
+  </div>
+  <figure class="sample" aria-label="Sample Action output">
+    <figcaption>job summary &middot; sample</figcaption>
+<pre><code><b>CRA readiness  42/100</b>
+<span class="ok">&#10003;</span> LICENSE
+<span class="ok">&#10003;</span> Lockfile
+<span class="no">&#10007;</span> SBOM            <i>Annex I Pt II (1)</i>
+<span class="no">&#10007;</span> SECURITY.md     <i>Annex I Pt II (5)</i>
+<span class="no">&#10007;</span> Support period <i>Art. 13(8)</i></code></pre>
+  </figure>
   <p class="disclaimer"><strong>Not legal advice.</strong> Indicative self-assessment based on public summaries of <a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj">Regulation (EU) 2024/2847</a>. Verify with the official text and qualified counsel. See also the <a href="https://digital-strategy.ec.europa.eu/en/library/commission-publishes-new-guidance-support-timely-cyber-resilience-act-implementation">Commission's practical guidance</a>. Not affiliated with the EU or ENISA.</p>
 </header>
+<noscript><p class="disclaimer">The questionnaire needs JavaScript. It runs locally; nothing is sent anywhere. The Action and the timeline work without it.</p></noscript>
 <main>
 <section id="timeline">
   <h2>Timeline</h2>
   <ul class="tl">
-    <li data-date="2024-12-10"><strong>10 Dec 2024</strong>: CRA entered into force.</li>
-    <li data-date="2026-06-11"><strong>11 Jun 2026</strong>: provisions on notifying conformity assessment bodies apply.</li>
-    <li data-date="2026-09-11"><strong>11 Sep 2026</strong>: reporting obligations apply (Art. 14). Manufacturers must report actively exploited vulnerabilities and severe incidents.</li>
-    <li data-date="2027-12-11"><strong>11 Dec 2027</strong>: main obligations apply.</li>
+    <li data-date="2024-12-10"><strong>10 Dec 2024</strong>CRA entered into force.</li>
+    <li data-date="2026-06-11"><strong>11 Jun 2026</strong>provisions on notifying conformity assessment bodies apply.</li>
+    <li data-date="2026-09-11"><strong>11 Sep 2026</strong>reporting obligations apply (Art. 14). Manufacturers must report actively exploited vulnerabilities and severe incidents.</li>
+    <li data-date="2027-12-11"><strong>11 Dec 2027</strong>main obligations apply.</li>
   </ul>
   <h3>Incident reporting: what to prepare</h3>
-  <ul>
-    <li><strong>24 h</strong>: early warning after becoming aware.</li>
-    <li><strong>72 h</strong>: notification with details (what, severity, mitigation).</li>
-    <li><strong>Final report</strong>: vulnerabilities, within 14 days after a fix or mitigation is available; severe incidents, within 1 month of the notification.</li>
-    <li>Filed via the ENISA single reporting platform to your coordinating CSIRT. See Art. 14; wording here is a summary, check the text.</li>
-  </ul>
+  <ol class="clock">
+    <li><b>24 h</b><span>Early warning after becoming aware</span></li>
+    <li><b>72 h</b><span>Notification: what, severity, mitigation</span></li>
+    <li><b>14 d</b><span>Final report, vulnerabilities (after a fix or mitigation is available)</span></li>
+    <li><b>1 mo</b><span>Final report, severe incidents (after the notification)</span></li>
+  </ol>
+  <p class="note">Filed via the ENISA single reporting platform to your coordinating CSIRT (Art. 14). This is a summary; check the text.</p>
   <p>Dates last reviewed 2026-12-13. Source: <a href="https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act">European Commission CRA page</a>. Guidance is still evolving: see the <a href="https://digital-strategy.ec.europa.eu/en/library/commission-publishes-new-guidance-support-timely-cyber-resilience-act-implementation">Commission's practical guidance (27 Jul 2026)</a>.</p>
 </section>
 
@@ -84,7 +101,8 @@ steps:
     <span id="prog-text">0/22 answered</span>
     <button id="go" type="button">Show my gaps</button>
   </div>
-  <div id="form"></div>
+  <p class="hint noprint" id="hint">Keyboard: <kbd>1</kbd>-<kbd>4</kbd> answer (Yes, Partly, No, Not sure) &middot; <kbd>J</kbd>/<kbd>K</kbd> next/previous</p>
+  <div class="layout"><nav id="nav" aria-label="Sections" class="noprint"></nav><div id="form"></div></div>
   <p><button id="go2" type="button">Show my gaps</button></p>
   <div id="result" hidden aria-live="polite"></div>
 </section>

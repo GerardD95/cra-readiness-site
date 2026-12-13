@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const { QUESTIONS, score, encode, decode, triage, toMarkdown, band } = require('../questions.js');
+const { QUESTIONS, score, encode, decode, triage, toMarkdown, band, severity, badge } = require('../questions.js');
 
 test('all no = 0, all yes = 100', () => {
   const yes = Object.fromEntries(QUESTIONS.map((q) => [q.id, 'yes']));
@@ -51,4 +51,10 @@ test('ids unique; every question has ref and why', () => {
   assert.strictEqual(new Set(QUESTIONS.map((q) => q.id)).size, QUESTIONS.length);
   assert.ok(QUESTIONS.every((q) => q.ref && q.why));
   assert.strictEqual(QUESTIONS.length, 22);
+});
+
+test('severity and badge', () => {
+  assert.deepStrictEqual([3, 2, 1].map(severity), ['High', 'Medium', 'Low']);
+  assert.match(badge(64), /64%2F100-orange/);
+  assert.match(toMarkdown({}), /\[High\]/);
 });
