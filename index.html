@@ -10,7 +10,7 @@
 <body>
 <header>
   <h1>EU Cyber Resilience Act readiness check</h1>
-  <p>A free gap check and GitHub Action for small software vendors and open-source maintainers. Runs entirely in your browser.</p>
+  <p>Free GitHub Action + 20-question gap check for small vendors and OSS maintainers. Client-side only, no signup.</p>
   <p class="disclaimer"><strong>Not legal advice.</strong> Indicative self-assessment based on public summaries of Regulation (EU) 2024/2847. Verify with the official text and qualified counsel.</p>
 </header>
 <main>
@@ -21,14 +21,16 @@
     <li><strong>11 Sep 2026</strong>: reporting obligations (actively exploited vulnerabilities, severe incidents) apply.</li>
     <li><strong>11 Dec 2027</strong>: main obligations apply.</li>
   </ul>
-  <p>Source: <a href="https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act">European Commission CRA page</a>. Check it for updates; guidance is still evolving.</p>
+  <p>Dates last reviewed 2026-12-13. Source: <a href="https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act">European Commission CRA page</a>. Check it for updates; guidance is still evolving.</p>
 </section>
 
 <section>
   <h2>1. Scan your repo (free GitHub Action)</h2>
   <pre><code>- uses: actions/checkout@v4
-- uses: GerardD95/cra-readiness-action@v1</code></pre>
-  <p>Checks SECURITY.md, SBOM, Dependabot/Renovate, security scanning, support period and more. <a href="https://github.com/GerardD95/cra-readiness-action">Source and docs</a>.</p>
+- uses: GerardD95/cra-readiness-action@v1
+  with:
+    fail-under: 0</code></pre>
+  <p>12 checks: SECURITY.md + contact, SBOM, Dependabot/Renovate, scanning, support period, lockfile, LICENSE, CHANGELOG, threat model. No dependencies, no network calls. <a href="https://github.com/GerardD95/cra-readiness-action">Source</a>.</p>
 </section>
 
 <section>

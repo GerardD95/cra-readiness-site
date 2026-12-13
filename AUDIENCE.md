@@ -1,0 +1,25 @@
+# Audience
+
+## Who
+Maintainers, tech leads and CTOs at small/mid EU software and IoT vendors (5-200 people, no compliance team), plus OSS stewards (foundations, commercial-OSS companies). Not hobbyists: they have no CRA obligation and won't pay.
+
+## Context
+They know the CRA exists, have a deadline (reporting since 11 Sep 2026, main obligations 11 Dec 2027), and don't know what "done" looks like. They are short on time, skeptical of compliance vendors, and wary of legal jargon. They live in GitHub, CI, and READMEs.
+
+## Tone and vocabulary
+Terse, concrete, engineer-to-engineer. Use their words: SBOM, CycloneDX/SPDX, SECURITY.md, Dependabot, advisory, CVE, support period, technical file, Annex I/VII. No "unlock", "empower", "seamless", "AI-powered", no fear marketing. State limits plainly ("repo hygiene, not conformity").
+
+## Trust signals they look for
+- Source is public, zero dependencies, no network calls, no data leaves the runner or browser.
+- Article/Annex references, linked to the Commission page, with a review date.
+- Explicit "not legal advice" and honest scope limits.
+- A real maintainer account, changelog, tests, passing CI.
+- Honest about what is free vs. not yet built.
+
+## UI conventions they already use
+README-first docs, copy-paste YAML with pinned major tag, job-summary tables with check/cross, `fail-under`-style thresholds, dark mode via `prefers-color-scheme`, monospace code blocks, no popups, no email gates, no cookie banners (none needed).
+
+## What converts
+- Action: one copy-paste snippet, result in under a minute, concrete fix list per failed check.
+- Site: answer questions, get a prioritized gap list immediately, no signup.
+- Paid pack (later): ready-to-edit templates that save days of writing, visible sample, clear scope, refund. Demand is measured via "Pack interest" issues before anything is sold.
