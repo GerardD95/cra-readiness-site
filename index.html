@@ -10,7 +10,13 @@
 <meta property="og:title" content="EU Cyber Resilience Act readiness: free repo scan and gap check">
 <meta property="og:description" content="Free GitHub Action plus a 22-question gap check with a prioritized fix list. Nothing leaves your browser.">
 <meta property="og:url" content="https://gerardd95.github.io/cra-readiness-site/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://gerardd95.github.io/cra-readiness-site/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -23,66 +29,113 @@
 </head>
 <body>
 <a class="skip" href="#check">Skip to the check</a>
-<nav class="top"><a class="brand" href="#top"><span class="mark" aria-hidden="true">§</span>cra-readiness</a>
-<span class="links"><a href="#timeline">Timeline</a><a href="#action">Action</a><a href="#check">Check</a><a href="https://github.com/GerardD95/cra-readiness-action">GitHub</a></span></nav>
+<nav class="top" aria-label="Page"><a class="brand" href="#top"><span class="mark" aria-hidden="true">§</span>cra-readiness</a>
+<span class="links"><a href="#timeline">Timeline</a><a href="#action">Action</a><a href="#check">Check</a><a href="#scoring">Scoring</a><a href="https://github.com/GerardD95/cra-readiness-action">GitHub</a><button type="button" id="theme" class="icon" aria-label="Switch colour theme" title="Switch colour theme"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c-5 1-10-4-9-9z" fill="currentColor"/></svg></button></span></nav>
 <header id="top" class="hero">
   <div>
     <p class="eyebrow">Regulation (EU) 2024/2847 &middot; reporting duties already apply</p>
     <h1>Where do you stand on the Cyber Resilience Act?</h1>
     <p class="lede">Scan your repo with a free GitHub Action, then answer 22 questions. You get a prioritized gap list in about ten minutes. Nothing leaves your browser.</p>
     <p class="cta"><a class="btn" href="#action">Add the Action</a><a class="btn alt" href="#check">Start the check</a></p>
+    <p class="legal">Not legal advice &middot; indicative &middot; <a href="#disclaimer">sources and details</a></p>
   </div>
   <figure class="sample" aria-label="Sample Action output">
-    <figcaption>job summary &middot; sample</figcaption>
-<pre><code><b>CRA readiness  42/100</b>
+    <figcaption><span>job summary &middot; sample</span><span class="live">42/100</span></figcaption>
+<pre><code><b>CRA readiness  42/100  Getting there</b>
 <span class="ok">&#10003;</span> LICENSE
 <span class="ok">&#10003;</span> Lockfile
+<span class="ok">&#10003;</span> CI pipeline
 <span class="no">&#10007;</span> SBOM            <i>Annex I Pt II (1)</i>
 <span class="no">&#10007;</span> SECURITY.md     <i>Annex I Pt II (5)</i>
-<span class="no">&#10007;</span> Support period <i>Art. 13(8)</i></code></pre>
+<span class="no">&#10007;</span> Support period  <i>Art. 13(8)</i></code></pre>
+    <div class="foot"><span><span class="sev sev-high">high</span> 2</span><span><span class="sev sev-medium">medium</span> 1</span><b>3 gaps &middot; 2 high</b></div>
   </figure>
-  <p class="disclaimer"><strong>Not legal advice.</strong> Indicative self-assessment based on public summaries of <a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj">Regulation (EU) 2024/2847</a>. Verify with the official text and qualified counsel. See also the <a href="https://digital-strategy.ec.europa.eu/en/library/commission-publishes-new-guidance-support-timely-cyber-resilience-act-implementation">Commission's practical guidance</a>. Not affiliated with the EU or ENISA.</p>
 </header>
 <noscript><p class="disclaimer">The questionnaire needs JavaScript. It runs locally; nothing is sent anywhere. The Action and the timeline work without it.</p></noscript>
 <main>
 <section id="timeline">
   <h2>Timeline</h2>
+  <p class="note">Milestones are evenly spaced, not to scale. The marker shows today.</p>
   <ul class="tl">
     <li data-date="2024-12-10"><strong>10 Dec 2024</strong>CRA entered into force.</li>
-    <li data-date="2026-06-11"><strong>11 Jun 2026</strong>provisions on notifying conformity assessment bodies apply.</li>
-    <li data-date="2026-09-11"><strong>11 Sep 2026</strong>reporting obligations apply (Art. 14). Manufacturers must report actively exploited vulnerabilities and severe incidents.</li>
-    <li data-date="2027-12-11"><strong>11 Dec 2027</strong>main obligations apply.</li>
+    <li data-date="2026-06-11"><strong>11 Jun 2026</strong>Provisions on notifying conformity assessment bodies apply.</li>
+    <li data-date="2026-09-11"><strong>11 Sep 2026</strong>Reporting obligations apply (Art. 14). Manufacturers must report actively exploited vulnerabilities and severe incidents.</li>
+    <li data-date="2027-12-11" data-final><strong>11 Dec 2027</strong>Main obligations apply.</li>
   </ul>
   <h3>Incident reporting: what to prepare</h3>
   <ol class="clock">
-    <li><b>24 h</b><span>Early warning after becoming aware</span></li>
-    <li><b>72 h</b><span>Notification: what, severity, mitigation</span></li>
-    <li><b>14 d</b><span>Final report, vulnerabilities (after a fix or mitigation is available)</span></li>
-    <li><b>1 mo</b><span>Final report, severe incidents (after the notification)</span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zm-2 15a2 2 0 0 0 4 0"/></svg><b>24 h</b><span>Early warning after becoming aware</span><em>Tell first: your coordinating CSIRT, via the ENISA platform.</em></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><b>72 h</b><span>Notification: what, severity, mitigation</span><em>Tell: the same channel; update the early warning.</em></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg><b>14 d</b><span>Final report, vulnerabilities (after a fix or mitigation is available)</span><em>Tell: CSIRT, then affected users.</em></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h11l-2 4 2 4H6"/></svg><b>1 mo</b><span>Final report, severe incidents (after the notification)</span><em>Tell: CSIRT; keep the incident record.</em></li>
   </ol>
   <p class="note">Filed via the ENISA single reporting platform to your coordinating CSIRT (Art. 14). This is a summary; check the text.</p>
-  <p>Dates last reviewed 2026-12-13. Source: <a href="https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act">European Commission CRA page</a>. Guidance is still evolving: see the <a href="https://digital-strategy.ec.europa.eu/en/library/commission-publishes-new-guidance-support-timely-cyber-resilience-act-implementation">Commission's practical guidance (27 Jul 2026)</a>.</p>
+  <p class="note">Dates last reviewed 2026-12-13. Source: <a href="https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act">European Commission CRA page</a>. Guidance is still evolving: see the <a href="https://digital-strategy.ec.europa.eu/en/library/commission-publishes-new-guidance-support-timely-cyber-resilience-act-implementation">Commission's practical guidance (27 Jul 2026)</a>.</p>
 </section>
 
 <section id="action">
   <h2>1. Scan your repo (free GitHub Action)</h2>
-  <p>Scan, Answer, Fix. Checks 12 repo signals: SECURITY.md + contact, SBOM (software bill of materials), Dependabot/Renovate, security scanning, support period, lockfile, LICENSE, CHANGELOG, threat model.</p>
-  <pre id="snippet"><code>permissions:
+  <ol class="steps">
+    <li><b>1 &middot; Scan</b>Add the Action. Every push gets a score and a gap list.</li>
+    <li><b>2 &middot; Answer</b>22 questions on what a repo cannot show.</li>
+    <li><b>3 &middot; Fix</b>Work the top 3 gaps. Export a Markdown checklist.</li>
+  </ol>
+  <p class="note">12 repo signals checked, each mapped to a CRA reference:</p>
+  <ul class="chips">
+    <li>SECURITY.md <code>Annex I Pt II (5)</code></li><li>Security contact <code>Annex I Pt II (5)-(6)</code></li><li>Support period <code>Art. 13(8)</code></li><li>SBOM <code>Annex I Pt II (1)</code></li>
+    <li>Lockfile <code>Annex I Pt II (1)</code></li><li>Dependency updates <code>Annex I Pt II (2)</code></li><li>CI <code>Annex I Pt I</code></li><li>Security scanning <code>Annex I Pt II (3)</code></li>
+    <li>Fix process <code>Annex I Pt II (2),(4),(8)</code></li><li>LICENSE <code>Art. 13</code></li><li>Changelog <code>Annex II</code></li><li>Technical docs <code>Art. 13(2)-(3), Annex VII</code></li>
+  </ul>
+  <figure class="code" id="wf">
+    <figcaption>
+      <span class="fname">.github/workflows/cra.yml</span>
+      <span class="tabs" role="tablist" aria-label="Pinning"><button type="button" role="tab" aria-selected="true" aria-controls="wf-tag" id="t-tag">Tag</button><button type="button" role="tab" aria-selected="false" aria-controls="wf-sha" id="t-sha" tabindex="-1">SHA-pinned</button></span>
+      <button type="button" class="copy" data-copy="wf">Copy</button>
+    </figcaption>
+<pre id="wf-tag" role="tabpanel" aria-labelledby="t-tag"><code>name: cra-readiness
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"   # weekly
+permissions:
   contents: read
-steps:
-  - uses: actions/checkout@v4
-  - uses: GerardD95/cra-readiness-action@v1
-    with:
-      fail-under: 0   # 0 = report only. Raise to fail CI below that score</code></pre>
-  <p><button type="button" data-copy="snippet">Copy</button></p>
-  <p>Supply-chain-sensitive? Pin by commit SHA instead of the tag:</p>
-  <pre><code>- uses: GerardD95/cra-readiness-action@a5de94588300a184ae4ff1c346bb91f8d1942e5b # v1</code></pre>
-  <p>Sample job summary:</p>
-  <pre><code>## EU CRA readiness check: 42/100
+jobs:
+  cra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: GerardD95/cra-readiness-action@v1
+        with:
+          fail-under: 0   # 0 = report only. Raise to fail CI below that score</code></pre>
+<pre id="wf-sha" role="tabpanel" aria-labelledby="t-sha" hidden><code>name: cra-readiness
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"   # weekly
+permissions:
+  contents: read
+jobs:
+  cra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: GerardD95/cra-readiness-action@a5de94588300a184ae4ff1c346bb91f8d1942e5b # v1
+        with:
+          fail-under: 0   # 0 = report only. Raise to fail CI below that score</code></pre>
+  </figure>
+  <p class="note">Supply-chain-sensitive? Use the SHA-pinned tab. Pinning by commit SHA means a moved tag cannot change what runs.</p>
+  <figure class="code">
+    <figcaption><span class="fname">job summary (sample)</span></figcaption>
+<pre><code>## EU CRA readiness check: 42/100
 | | Signal                         | CRA theme            |
 | ✅ | License file                   | Art. 13              |
 | ❌ | SBOM committed or in CI        | Annex I Part II (1)  |
 | ❌ | SECURITY.md                    | Annex I Part II (5)  |</code></pre>
+  </figure>
   <ul>
     <li>No dependencies, no network calls, no data leaves the runner.</li>
     <li>MIT licensed, <a href="https://github.com/GerardD95/cra-readiness-action">source on GitHub</a>.</li>
@@ -119,6 +172,10 @@ steps:
 <section>
   <h2>Technical-file &amp; policy templates (in the works)</h2>
   <p>Not for sale yet. Tell us which one you need first (vulnerability policy, incident runbook, technical file) via <a href="https://github.com/GerardD95/cra-readiness-site/issues/new?title=Pack%20interest">a GitHub issue</a> or <a href="https://github.com/GerardD95/cra-readiness-site/discussions">Discussions</a>.</p>
+</section>
+<section id="disclaimer">
+  <h2>Disclaimer and sources</h2>
+  <p><strong>Not legal advice.</strong> Indicative self-assessment based on public summaries of <a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj">Regulation (EU) 2024/2847</a>. Verify with the official text and qualified counsel. See also the <a href="https://digital-strategy.ec.europa.eu/en/library/commission-publishes-new-guidance-support-timely-cyber-resilience-act-implementation">Commission's practical guidance</a>. Not affiliated with the EU or ENISA. Related: <a href="open-source-steward.html">CRA open-source steward: what it means</a>.</p>
 </section>
 </main>
 <footer>

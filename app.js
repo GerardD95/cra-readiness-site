@@ -7,7 +7,10 @@
     if (cls) e.className = cls;
     return e;
   };
-  const answers = decode(location.hash.replace('#r=', ''));
+  const MIN_ANSWERS = 5;
+  const rawHash = location.hash.startsWith('#r=') ? location.hash.slice(3) : null;
+  const answers = decode(rawHash || '');
+  const badLink = rawHash !== null && (rawHash.length !== QUESTIONS.length || !Object.keys(answers).length);
   const tri = {};
   const OPTS = [['yes', 'Yes', '✓'], ['partial', 'Partly', '◐'], ['no', 'No', '✗'], ['unknown', 'Not sure', '?']];
   const GLYPH = { yes: '✓', partial: '◐', no: '✗', unknown: '?' };
@@ -140,8 +143,9 @@
     const out = $('result');
     out.hidden = false;
     out.textContent = '';
-    if (!Object.keys(answers).length) {
-      out.appendChild(mk('p', 'Answer at least one question to see your gaps. Tip: press J to start, then 1-4.', 'empty'));
+    const n = Object.keys(answers).length;
+    if (n < MIN_ANSWERS) {
+      out.appendChild(mk('p', `Answer at least ${MIN_ANSWERS} questions to see your score (${n} so far). Tip: press J to start, then 1-4.`, 'empty'));
       return;
     }
     const r = score(answers);
@@ -215,35 +219,74 @@
   }
   $('go').addEventListener('click', render);
   $('go2').addEventListener('click', render);
-  if (Object.keys(answers).length) render();
+  if (badLink) {
+    const out = $('result');
+    out.hidden = false;
+    out.appendChild(mk('p', "Couldn't read this result link. It may be truncated or from an older version of the check. Answer the questions below to create a new one.", 'err'));
+    history.replaceState(null, '', location.pathname);
+  } else if (Object.keys(answers).length >= MIN_ANSWERS) render();
 
   document.querySelectorAll('button[data-copy]').forEach((b) => {
     b.addEventListener('click', () => {
-      navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent).then(
+      const pre = document.getElementById(b.dataset.copy).querySelector('pre:not([hidden])');
+      navigator.clipboard.writeText(pre.textContent).then(
         () => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1800); },
-        () => { b.textContent = 'Select and copy manually'; }
+        () => { b.textContent = 'Select manually'; setTimeout(() => { b.textContent = 'Copy'; }, 2500); }
       );
     });
   });
 
-  // Timeline: status per date and a "today" marker positioned proportionally
+  // Tabs (Tag / SHA-pinned)
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    tabs.forEach((x) => {
+      const on = x === t;
+      x.setAttribute('aria-selected', String(on));
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+  }));
+  tabs.forEach((t) => t.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      const o = tabs[(tabs.indexOf(t) + 1) % tabs.length];
+      o.focus();
+      o.click();
+    }
+  }));
+
+  // Theme toggle (persisted); default follows the OS
+  const root = document.documentElement;
+  const isLight = () => (root.dataset.theme ? root.dataset.theme === 'light' : matchMedia('(prefers-color-scheme: light)').matches);
+  $('theme').addEventListener('click', () => {
+    const next = isLight() ? 'dark' : 'light';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) { /* private mode */ }
+    document.querySelector('meta[name=theme-color]').content = next === 'dark' ? '#0b0f14' : '#f7f9fc';
+  });
+
+  // Timeline: evenly spaced milestones; the today marker interpolates between neighbours
   const day = (s) => Date.parse(s) / 86400000;
   const nowD = Date.now() / 86400000;
   const items = [...document.querySelectorAll('[data-date]')];
   items.forEach((li) => {
-    const passed = li.dataset.date <= new Date().toISOString().slice(0, 10);
+    const passed = day(li.dataset.date) <= nowD;
     li.classList.add(passed ? 'passed' : 'upcoming');
     li.prepend(mk('span', passed ? 'Passed' : 'Upcoming', 'tag'));
   });
   const tl = document.querySelector('.tl');
   if (tl && items.length) {
-    const a = day(items[0].dataset.date), b = day(items[items.length - 1].dataset.date);
-    const pos = Math.max(0, Math.min(1, (nowD - a) / (b - a)));
-    tl.style.setProperty('--now', (pos * 100).toFixed(1) + '%');
+    const ds = items.map((li) => day(li.dataset.date));
+    let idx = ds.filter((d) => d <= nowD).length - 1;
+    let pos;
+    if (idx < 0) pos = 0;
+    else if (idx >= ds.length - 1) pos = 75;
+    else pos = (idx + (nowD - ds[idx]) / (ds[idx + 1] - ds[idx])) * (75 / (ds.length - 1));
+    tl.style.setProperty('--now', pos.toFixed(1) + '%');
+    tl.style.setProperty('--fill', (pos / 75 * 100).toFixed(1) + '%');
     tl.dataset.now = 'today';
-    const left = Math.max(0, Math.ceil(day(items[items.length - 1].dataset.date) - nowD));
-    const c = mk('p', left > 0 ? `${left} days until main obligations apply` : 'Main obligations apply', 'countdown');
-    tl.after(c);
+    const last = items[items.length - 1];
+    const left = Math.ceil(ds[ds.length - 1] - nowD);
+    last.appendChild(mk('span', left > 0 ? `${left} days to go` : 'In force', 'count'));
   }
 
   const tbl = $('weights');
@@ -252,4 +295,27 @@
     tr.append(mk('td', q.group), mk('td', q.q), mk('td', `${q.w} (${severity(q.w)})`));
     tbl.appendChild(tr);
   });
+
+  // Scrollspy: top nav and section navigator
+  const spy = (links, targets) => {
+    const set = () => {
+      const y = window.scrollY + 160;
+      let active = -1;
+      targets.forEach((t, i) => { if (t && t.offsetTop <= y) active = i; });
+      links.forEach((l, i) => { if (i === active) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+    };
+    return set;
+  };
+  const topLinks = [...document.querySelectorAll('.links a[href^="#"]')];
+  const topSet = spy(topLinks, topLinks.map((a) => document.querySelector(a.getAttribute('href'))));
+  const navLinks = [...nav.querySelectorAll('a')];
+  const navSet = spy(navLinks, navLinks.map((a) => document.querySelector(a.getAttribute('href'))));
+  let tick = false;
+  addEventListener('scroll', () => {
+    if (tick) return;
+    tick = true;
+    requestAnimationFrame(() => { topSet(); navSet(); tick = false; });
+  }, { passive: true });
+  topSet();
+  navSet();
 })();

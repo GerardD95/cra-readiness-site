@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRA open-source steward: what it means for your project</title>
+<meta name="description" content="Plain-language summary of the open-source steward role under the EU Cyber Resilience Act (Art. 3, Art. 24): who it applies to, what it asks, what to do. Not legal advice.">
+<link rel="canonical" href="https://gerardd95.github.io/cra-readiness-site/open-source-steward.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CRA open-source steward: what it means for your project">
+<meta property="og:image" content="https://gerardd95.github.io/cra-readiness-site/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="top" aria-label="Page"><a class="brand" href="./"><span class="mark" aria-hidden="true">§</span>cra-readiness</a>
+<span class="links"><a href="./#timeline">Timeline</a><a href="./#action">Action</a><a href="./#check">Check</a><a href="https://github.com/GerardD95/cra-readiness-action">GitHub</a></span></nav>
+<main class="prose">
+<p class="eyebrow">Regulation (EU) 2024/2847 &middot; Art. 3, Art. 24</p>
+<h1>Open-source steward under the CRA: what it means</h1>
+<p class="legal">Not legal advice &middot; indicative summary &middot; verify against the <a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj">official text</a></p>
+<h2>Short version</h2>
+<ul>
+<li>Non-commercial open-source is generally outside the CRA. Releasing code you do not monetise does not make you a manufacturer.</li>
+<li>If you put open-source software on the market as part of a commercial activity, you are a <strong>manufacturer</strong> with the full duties.</li>
+<li>A <strong>steward</strong> is a legal person, other than a manufacturer, that systematically provides sustained support for the development of open-source products intended for commercial activities, and ensures their viability (Art. 3). Foundations are the typical case.</li>
+<li>Stewards get a lighter regime (Art. 24), but not zero duties.</li>
+</ul>
+<h2>What stewards are asked to do</h2>
+<ol>
+<li>Put in place and document a cybersecurity policy that fosters secure development and effective vulnerability handling, including voluntary reporting of vulnerabilities.</li>
+<li>Cooperate with market surveillance authorities on request.</li>
+<li>Where involved in developing a product, follow the reporting duties for actively exploited vulnerabilities and severe incidents (Art. 14: 24 h early warning, 72 h notification, final report).</li>
+</ol>
+<p>Exact scope and wording matter here, and the Commission guidance is still evolving. See the <a href="https://digital-strategy.ec.europa.eu/en/library/commission-publishes-new-guidance-support-timely-cyber-resilience-act-implementation">Commission's practical guidance (27 Jul 2026)</a>.</p>
+<h2>Practical checklist</h2>
+<ul>
+<li>Publish a SECURITY.md with a private reporting channel.</li>
+<li>Write a short security policy: how vulnerabilities are triaged, fixed and disclosed.</li>
+<li>Know who your coordinating CSIRT is and how to file via the ENISA reporting platform.</li>
+<li>Keep an SBOM for the projects you support.</li>
+<li>Decide, in writing, whether you are a steward, manufacturer, or neither, and keep the reasoning.</li>
+</ul>
+<p class="cta"><a class="btn" href="./#action">Scan your repo for free</a><a class="btn alt" href="./#check">Run the 22-question check</a></p>
+<p class="note">Indicative self-assessment only. Not legal advice and not a conformity assessment. Not affiliated with the EU or ENISA. Last reviewed 2026-12-13.</p>
+</main>
+<footer><p>Maintained by <a href="https://github.com/GerardD95">GerardD95</a>. MIT, <a href="https://github.com/GerardD95/cra-readiness-site">source</a>. <a href="./">Back to the check</a></p></footer>
+</body>
+</html>

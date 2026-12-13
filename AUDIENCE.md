@@ -33,3 +33,11 @@ Researched reference points of this audience: GitHub Security tab, OpenSSF Score
 - **Layout:** timeline is the hero artifact (what is already in force, what is next, days remaining). Left sticky section navigator with completion rings, single-column checklist density, sticky progress and "Show my gaps".
 - **Interaction:** keyboard answering (1-4, J/K), copyable Markdown checklist and README badge, print stylesheet. Designed empty, copy-failed and no-JS states.
 - **Tone:** security-report language ("gap", "severity", references), no marketing.
+
+### Polish pass 2
+- Self-hosted fonts (Inter variable, JetBrains Mono 400/600, WOFF2 latin subsets, OFL licences in `fonts/`), `font-display:swap`, no third-party requests.
+- Persisted theme toggle (default follows the OS). Small mono text measured at >= 4.5:1 on all panels in both themes.
+- Timeline is explicitly "not to scale"; the today marker interpolates between milestones and the countdown sits in the 11 Dec 2027 node.
+- Disclaimer is a one-line note in the hero with the full text at the bottom, to keep the first screen about the product.
+- Scrollspy on the top nav and section navigator; visible focus ring everywhere.
+- Result view needs >= 5 answers; unreadable share links get a plain-language message.
